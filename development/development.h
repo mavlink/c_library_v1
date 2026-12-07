@@ -471,9 +471,10 @@ typedef enum MAV_CMD
    MAV_CMD_EXTERNAL_WIND_ESTIMATE=43004, /* Set an external estimate of wind direction and speed.
           This might be used to provide an initial wind estimate to the estimator (EKF) in the case where the vehicle is wind dead-reckoning, extending the time when operating without GPS before position drift builds to an unsafe level. For this use case the command might reasonably be sent every few minutes when operating at altitude, and the value is cleared if the estimator resets itself.
          |Horizontal wind speed.| Estimated 1 sigma accuracy of wind speed. Set to NaN if unknown.| Azimuth (relative to true north) from where the wind is blowing.| Estimated 1 sigma accuracy of wind direction. Set to NaN if unknown.| Reserved. Default: INT32_MAX (COMMAND_INT/MISSION_ITEM_INT) or NaN (COMMAND_LONG). Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).| Reserved. Default: INT32_MAX (COMMAND_INT/MISSION_ITEM_INT) or NaN (COMMAND_LONG). Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).| Reserved. Default: NaN. Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).|  */
-   MAV_CMD_ESTIMATOR_SENSOR_ENABLE MAVLINK_ENUM_WIP=43006, /* Enable or disable a specific estimator sensor fusion source at runtime.
+   MAV_CMD_ESTIMATOR_SENSOR_ENABLE MAVLINK_ENUM_WIP=43006, /* Enable or disable a specific estimator sensor fusion sources at runtime.
           This allows a GCS or companion computer to dynamically control which sensors the estimator fuses without changing parameters.
-         |Sensor fusion source type.| Sensor instance (0-based, for multi-instance).| Enable (1) or Disable (0) the source.| Estimator instance (0-based, for systems with multiple estimators).| Reserved. Default: INT32_MAX (COMMAND_INT/MISSION_ITEM_INT) or NaN (COMMAND_LONG). Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).| Reserved. Default: INT32_MAX (COMMAND_INT/MISSION_ITEM_INT) or NaN (COMMAND_LONG). Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).| Reserved. Default: NaN. Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).|  */
+          Multiple commands can be stacked together and the final changes applied atomically through the usage of ESTIMATOR_SENSOR_FUSION_ACTION.
+         |Sensor fusion source type.| Mask to select which sensor instances to control.| Mask to enable or disable the selected sensor instances| Estimator instance (0-based, for systems with multiple estimators).| Action to perform.| Reserved. Default: INT32_MAX (COMMAND_INT/MISSION_ITEM_INT) or NaN (COMMAND_LONG). Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).| Reserved. Default: NaN. Note: Implementations that currently accept 0 as the sentinel values are planning to migrate (check their documentation on the state).|  */
    MAV_CMD_ENUM_END=43007, /*  | */
 } MAV_CMD;
 #endif
@@ -654,6 +655,19 @@ typedef enum ESTIMATOR_SENSOR_FUSION_SOURCE
    ESTIMATOR_SENSOR_FUSION_SOURCE_RANGING_BEACON MAVLINK_ENUM_WIP=8, /* Ranging Beacon | */
    ESTIMATOR_SENSOR_FUSION_SOURCE_ENUM_END=9, /*  | */
 } ESTIMATOR_SENSOR_FUSION_SOURCE MAVLINK_ENUM_WIP;
+#endif
+
+/** @brief Estimator sensor fusion action types. Used in MAV_CMD_ESTIMATOR_SENSOR_ENABLE. Stack is always cleared after an apply command. */
+#ifndef HAVE_ENUM_ESTIMATOR_SENSOR_FUSION_ACTION
+#define HAVE_ENUM_ESTIMATOR_SENSOR_FUSION_ACTION
+typedef enum ESTIMATOR_SENSOR_FUSION_ACTION
+{
+   ESTIMATOR_SENSOR_FUSION_ACTION_ADD MAVLINK_ENUM_WIP=0, /* Stack the enable/disable actions on top of the currently cached ones. No changes are applied. | */
+   ESTIMATOR_SENSOR_FUSION_ACTION_APPLY MAVLINK_ENUM_WIP=1, /* Apply the currently cached changes. | */
+   ESTIMATOR_SENSOR_FUSION_ACTION_CLEAR MAVLINK_ENUM_WIP=2, /* Clears the current stash of changes and starts a new one. No changes are applied. | */
+   ESTIMATOR_SENSOR_FUSION_ACTION_CLEAR_AND_APPLY MAVLINK_ENUM_WIP=3, /* Clear the cache, add the actions and apply them. | */
+   ESTIMATOR_SENSOR_FUSION_ACTION_ENUM_END=4, /*  | */
+} ESTIMATOR_SENSOR_FUSION_ACTION MAVLINK_ENUM_WIP;
 #endif
 
 /** @brief Source of manual control input currently selected by the autopilot's manual control arbitration. */
