@@ -525,33 +525,6 @@ typedef enum GCS_CONTROL_STATUS_FLAGS
 } GCS_CONTROL_STATUS_FLAGS MAVLINK_ENUM_WIP;
 #endif
 
-/** @brief These flags indicate the sensor reporting capabilities for TARGET_ABSOLUTE. */
-#ifndef HAVE_ENUM_TARGET_ABSOLUTE_SENSOR_CAPABILITY_FLAGS
-#define HAVE_ENUM_TARGET_ABSOLUTE_SENSOR_CAPABILITY_FLAGS
-typedef enum TARGET_ABSOLUTE_SENSOR_CAPABILITY_FLAGS
-{
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_POSITION MAVLINK_ENUM_WIP=1, /*  | */
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_VELOCITY MAVLINK_ENUM_WIP=2, /*  | */
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_ACCELERATION MAVLINK_ENUM_WIP=4, /*  | */
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_ATTITUDE MAVLINK_ENUM_WIP=8, /*  | */
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_RATES MAVLINK_ENUM_WIP=16, /*  | */
-   TARGET_ABSOLUTE_SENSOR_CAPABILITY_FLAGS_ENUM_END=17, /*  | */
-} TARGET_ABSOLUTE_SENSOR_CAPABILITY_FLAGS MAVLINK_ENUM_WIP;
-#endif
-
-/** @brief The frame of a target observation from an onboard sensor. */
-#ifndef HAVE_ENUM_TARGET_OBS_FRAME
-#define HAVE_ENUM_TARGET_OBS_FRAME
-typedef enum TARGET_OBS_FRAME
-{
-   TARGET_OBS_FRAME_LOCAL_NED MAVLINK_ENUM_WIP=0, /* NED local tangent frame (x: North, y: East, z: Down) with origin fixed relative to earth. | */
-   TARGET_OBS_FRAME_BODY_FRD MAVLINK_ENUM_WIP=1, /* FRD local frame aligned to the vehicle's attitude (x: Forward, y: Right, z: Down) with an origin that travels with vehicle. | */
-   TARGET_OBS_FRAME_LOCAL_OFFSET_NED MAVLINK_ENUM_WIP=2, /* NED local tangent frame (x: North, y: East, z: Down) with an origin that travels with vehicle. | */
-   TARGET_OBS_FRAME_OTHER MAVLINK_ENUM_WIP=3, /* Other sensor frame for target observations neither in local NED nor in body FRD. | */
-   TARGET_OBS_FRAME_ENUM_END=4, /*  | */
-} TARGET_OBS_FRAME MAVLINK_ENUM_WIP;
-#endif
-
 /** @brief Flags indicating errors in a GPS receiver. */
 #ifndef HAVE_ENUM_GPS_SYSTEM_ERROR_FLAGS
 #define HAVE_ENUM_GPS_SYSTEM_ERROR_FLAGS
