@@ -9,7 +9,7 @@
 typedef struct __mavlink_scaled_pressure_t {
  uint32_t time_boot_ms; /*< [ms] Timestamp (time since system boot).*/
  float press_abs; /*< [hPa] Absolute pressure*/
- float press_diff; /*< [hPa] Differential pressure 1*/
+ float press_diff; /*< [hPa] Differential pressure*/
  int16_t temperature; /*< [cdegC] Absolute pressure temperature*/
 } mavlink_scaled_pressure_t;
 
@@ -54,7 +54,7 @@ typedef struct __mavlink_scaled_pressure_t {
  *
  * @param time_boot_ms [ms] Timestamp (time since system boot).
  * @param press_abs [hPa] Absolute pressure
- * @param press_diff [hPa] Differential pressure 1
+ * @param press_diff [hPa] Differential pressure
  * @param temperature [cdegC] Absolute pressure temperature
  * @return length of the message in bytes (excluding serial stream start sign)
  */
@@ -92,7 +92,7 @@ static inline uint16_t mavlink_msg_scaled_pressure_pack(uint8_t system_id, uint8
  *
  * @param time_boot_ms [ms] Timestamp (time since system boot).
  * @param press_abs [hPa] Absolute pressure
- * @param press_diff [hPa] Differential pressure 1
+ * @param press_diff [hPa] Differential pressure
  * @param temperature [cdegC] Absolute pressure temperature
  * @return length of the message in bytes (excluding serial stream start sign)
  */
@@ -133,7 +133,7 @@ static inline uint16_t mavlink_msg_scaled_pressure_pack_status(uint8_t system_id
  * @param msg The MAVLink message to compress the data into
  * @param time_boot_ms [ms] Timestamp (time since system boot).
  * @param press_abs [hPa] Absolute pressure
- * @param press_diff [hPa] Differential pressure 1
+ * @param press_diff [hPa] Differential pressure
  * @param temperature [cdegC] Absolute pressure temperature
  * @return length of the message in bytes (excluding serial stream start sign)
  */
@@ -210,7 +210,7 @@ static inline uint16_t mavlink_msg_scaled_pressure_encode_status(uint8_t system_
  *
  * @param time_boot_ms [ms] Timestamp (time since system boot).
  * @param press_abs [hPa] Absolute pressure
- * @param press_diff [hPa] Differential pressure 1
+ * @param press_diff [hPa] Differential pressure
  * @param temperature [cdegC] Absolute pressure temperature
  */
 #ifdef MAVLINK_USE_CONVENIENCE_FUNCTIONS
@@ -308,7 +308,7 @@ static inline float mavlink_msg_scaled_pressure_get_press_abs(const mavlink_mess
 /**
  * @brief Get field press_diff from scaled_pressure message
  *
- * @return [hPa] Differential pressure 1
+ * @return [hPa] Differential pressure
  */
 static inline float mavlink_msg_scaled_pressure_get_press_diff(const mavlink_message_t* msg)
 {
